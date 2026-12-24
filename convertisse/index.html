@@ -1,1 +1,54 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+  <header>
+    <h1>Convertisseur d'unités</h1>
+  </header>
+
+  <main>
+    <form id="convertisseur" novalidate>
+
+      <label for="categorie">Catégorie</label>
+      <select id="categorie">
+        <option value="longueur">Longueur</option>
+        <option value="masse">Masse</option>
+        <option value="temperature">Température</option>
+      </select>
+
+      <label for="valeur">Valeur à convertir</label>
+      <input type="text" id="valeur" inputmode="decimal" placeholder="Ex : 7">
+      <p id="erreur" class="erreur" role="alert"></p>
+
+      <div class="unites">
+        <div>
+          <label for="unite-depart">De</label>
+          <select id="unite-depart"></select>
+        </div>
+
+        <button type="button" id="btn-inverser">Inverser</button>
+
+        <div>
+          <label for="unite-arrivee">Vers</label>
+          <select id="unite-arrivee"></select>
+        </div>
+      </div>
+
+      <p id="resultat" class="resultat" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>'''</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
