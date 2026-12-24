@@ -1,0 +1,258 @@
+
+/* ===== Couleurs ===== */
+:root {
+  --fond: #cbd7e4;
+  --carte: #ffffff;
+  --marine: #0f3a6b;
+  --ligne: #e1ebfd;
+  --texte: #4a5f7d;
+  --gris: #6b7f99;
+  --vert: #0b7a0b;
+  --erreur: #b42318;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+
+
+
+/* Texte lu par les lecteurs d'écran mais invisible */
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ===== Carte principale ===== */
+.appli {
+  width: 100%;
+  max-width: 380px;
+  padding: 1.25rem;
+  background: var(--carte);
+  border-radius: 12px;
+}
+
+/* Date à gauche, heure à droite (Flexbox) */
+.haut {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.haut p {
+  margin: 0;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.4rem;
+  color: var(--marine);
+}
+
+/* ===== Semaine (Grid : 7 colonnes égales) ===== */
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 1rem;
+}
+
+.jour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #000000;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Le numéro du jour est dans un rond ; le jour choisi est en bleu marine */
+.jour .numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.jour.choisi .numero {
+  color: #ffffff;
+  background: var(--marine);
+}
+
+/* ===== Formulaire d'ajout ===== */
+.ajout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+input[type="text"],
+input[type="time"] {
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--texte);
+  background: var(--ligne);
+  border: none;
+  border-radius: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 140px;
+}
+
+.btn-ajouter {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  color: #ffffff;
+  background: var(--marine);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.erreur {
+  min-height: 1.2em;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--erreur);
+}
+
+/* ===== Filtres ===== */
+.filtres {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.filtre {
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--marine);
+  background: none;
+  border: 1px solid var(--marine);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtre.actif {
+  color: #ffffff;
+  background: var(--marine);
+}
+
+/* ===== Liste des tâches ===== */
+#liste-taches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#liste-taches li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Bloc bleu clair à gauche : rond, texte, boutons */
+.contenu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.6rem;
+  background: var(--ligne);
+  border-radius: 8px;
+}
+
+.contenu .texte {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+/* Rond à cocher */
+.rond {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: #ffffff;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Tâche terminée : rond vert avec ✓, texte barré */
+li.terminee .rond {
+  background: var(--vert);
+}
+
+li.terminee .texte {
+  text-decoration: line-through;
+}
+
+/* Petits boutons Modifier / Supprimer */
+.petit {
+  padding: 0 0.25rem;
+  font: inherit;
+  color: var(--gris);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Bloc de l'heure à droite */
+.heure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  padding: 0 0.5rem;
+  font-size: 0.9rem;
+  background: var(--ligne);
+  border-radius: 8px;
+}
+
+.vide {
+  color: var(--gris);
+}
+
+#compteur {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+:focus-visible {
+  outline: 3px solid var(--marine);
+  outline-offset: 2px;
+}
