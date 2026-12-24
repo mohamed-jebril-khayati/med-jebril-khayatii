@@ -1,1 +1,247 @@
 
+/* ===== Couleurs : noir et or ===== */
+:root {
+  --noir: #050403;
+  --fond-carte: #2a2420;
+  --or: #c9952b;
+  --or-clair: #e8c87a;
+  --texte: #f1e6cf;
+  --gagne: #7ddc9a;
+  --perdu: #ff8a7a;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* Le fond imite un ciel étoilé : de petits points dorés dans un carré de 260 px répété */
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--noir);
+  background-image:
+    radial-gradient(circle at 30px 40px, var(--or) 2px, transparent 3px),
+    radial-gradient(circle at 190px 70px, var(--or) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 110px 150px, var(--or) 1px, transparent 2px),
+    radial-gradient(circle at 220px 220px, var(--or) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 60px 230px, var(--or) 1px, transparent 2px);
+  background-size: 260px 260px;
+}
+
+header {
+  padding: 1rem;
+  text-align: center;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+  color: var(--or-clair);
+}
+
+a {
+  color: var(--or-clair);
+}
+
+main {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+/* ===== Scores (Flexbox) ===== */
+.scores {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.2rem;
+  border-top: 1px solid var(--or);
+  border-bottom: 1px solid var(--or);
+}
+
+.scores p {
+  margin: 0;
+}
+
+.scores strong {
+  color: var(--or-clair);
+}
+
+/* ===== Table de jeu : un halo doré derrière les cartes ===== */
+.table-jeu {
+  background-image: radial-gradient(circle, #2b1f0a 0%, transparent 70%);
+}
+
+.cartes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0 1rem; /* laisse la place aux cartes inclinées */
+}
+
+/* ===== Cartes cliquables ===== */
+.carte {
+  position: relative;
+  width: 110px;
+  height: 170px;
+  margin: 0 -8px;
+  padding: 0.75rem 0.5rem;
+  font: inherit;
+  color: var(--or-clair);
+  background-image: linear-gradient(160deg, var(--fond-carte), #4a3d22);
+  border: 1px solid var(--or);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+/* Cadre intérieur doré de la carte */
+.carte::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  border: 1px solid var(--or);
+  border-radius: 2px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.carte svg {
+  display: block;
+  width: 70%;
+  height: auto;
+  margin: 0.5rem auto 0.25rem;
+}
+
+.carte span {
+  display: block;
+}
+
+/* Dessin des mains : contour doré, intérieur sombre */
+.trait {
+  fill: #1c1710;
+  stroke: var(--or);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.ligne {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Les cartes sont inclinées comme sur l'image : gauche, milieu relevé, droite */
+.carte:nth-child(1) {
+  transform: rotate(-8deg);
+}
+
+.carte:nth-child(2) {
+  transform: translateY(-14px);
+  z-index: 1;
+}
+
+.carte:nth-child(3) {
+  transform: rotate(8deg);
+}
+
+/* Animation au survol : la carte se redresse et grossit */
+.carte:hover:not(:disabled) {
+  transform: translateY(-20px) scale(1.1);
+  z-index: 2;
+}
+
+.carte:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Bouton Rejouer ===== */
+.btn-rejouer {
+  margin-bottom: 1rem;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  color: var(--noir);
+  background: var(--or);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ===== Résultat ===== */
+#choix-ordi {
+  margin: 0 0 0.5rem;
+}
+
+.resultat {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.resultat.gagne {
+  color: var(--gagne);
+}
+
+.resultat.perdu {
+  color: var(--perdu);
+}
+
+/* ===== Historique ===== */
+#historique {
+  margin: 0;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+/* Chaque nouvelle ligne apparaît en douceur */
+#historique li {
+  animation: apparition 0.4s;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive : petits écrans ===== */
+@media (min-width: 500px) {
+  .carte {
+    width: 140px;
+    height: 210px;
+    margin: 0 -4px;
+  }
+}
+
+/* Pour les personnes qui préfèrent éviter les animations */
+@media (prefers-reduced-motion: reduce) {
+  #historique li {
+    animation: none;
+  }
+
+  .carte {
+    transition: none;
+  }
+}
