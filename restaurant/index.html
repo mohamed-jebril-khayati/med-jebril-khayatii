@@ -1,127 +1,196 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bella Tavola Restaurant</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <!-- Header -->
-    <header id="header">
-        <a href="#home" id="logo">Bella Tavola</a>
+    <header>
+        <nav>
+            <h1>Bella Tavola</h1>
 
-        <button id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-            ☰
-        </button>
+            <button id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                ☰
+            </button>
 
-        <nav id="nav-menu">
-            <a href="#home">Home</a>
-            <a href="#menu">Our Menu</a>
-            <a href="#about">About Us</a>
-            <a href="#reservation">Reservation</a>
+            <ul id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+            </ul>
         </nav>
     </header>
 
     <main>
 
-        <!-- Home Section -->
+        <!-- Home -->
         <section id="home">
-            <div id="home-content">
-                <p>WELCOME TO Bella Tavola</p>
-                <h1>Good Food.<br>Good Moments.</h1>
-                <p>
-                    Discover delicious dishes prepared with fresh
-                    ingredients and passion.
-                </p>
-                <a href="#menu" id="home-button">Explore Our Menu</a>
+            <div id="hero-content">
+                <p>WELCOME TO BELLA TAVOLA</p>
+                <h2>Good Food. Good Moments.</h2>
+                <p>Enjoy delicious meals and unforgettable moments.</p>
+                <a href="#menu">Discover Our Menu</a>
             </div>
         </section>
 
-        <!-- Menu Section -->
+        <!-- Menu -->
         <section id="menu">
-            <p class="section-subtitle">TASTE THE DIFFERENCE</p>
-            <h2>Our Special Menu</h2>
+
+            <h2>Our Menu</h2>
+            <p class="section-subtitle">Fresh ingredients, delicious flavors.</p>
 
             <div id="menu-container">
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Classic burger">
-                    <h3>Classic Burger</h3>
-                    <p>Fresh beef, cheese, lettuce and special sauce.</p>
-                    <strong>$12.00</strong>
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Classic Burger">
+                    <div>
+                        <h3>Classic Burger</h3>
+                        <p>Juicy beef burger with fresh vegetables and cheese.</p>
+                        <span>$12</span>
+                    </div>
                 </article>
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Italian pizza">
-                    <h3>Italian Pizza</h3>
-                    <p>Tomato sauce, mozzarella and fresh basil.</p>
-                    <strong>$15.00</strong>
+                    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Italian Pizza">
+                    <div>
+                        <h3>Italian Pizza</h3>
+                        <p>Traditional pizza with tomato sauce and mozzarella.</p>
+                        <span>$15</span>
+                    </div>
                 </article>
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600" alt="Pasta">
-                    <h3>Creamy Pasta</h3>
-                    <p>Delicious pasta with creamy parmesan sauce.</p>
-                    <strong>$13.00</strong>
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700" alt="Creamy Pasta">
+                    <div>
+                        <h3>Creamy Pasta</h3>
+                        <p>Delicious pasta with creamy sauce and parmesan.</p>
+                        <span>$13</span>
+                    </div>
                 </article>
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Fresh salad">
-                    <h3>Fresh Salad</h3>
-                    <p>Fresh vegetables with a delicious dressing.</p>
-                    <strong>$9.00</strong>
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700" alt="Fresh Salad">
+                    <div>
+                        <h3>Fresh Salad</h3>
+                        <p>Fresh vegetables with a light and tasty dressing.</p>
+                        <span>$9</span>
+                    </div>
                 </article>
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Cheeseburger">
-                    <h3>Cheese Burger</h3>
-                    <p>Juicy burger with melted cheese and fresh vegetables.</p>
-                    <strong>$14.00</strong>
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Cheese Pizza">
+                    <div>
+                        <h3>Cheese Pizza</h3>
+                        <p>Delicious pizza topped with melted cheese.</p>
+                        <span>$14</span>
+                    </div>
                 </article>
 
                 <article>
-                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Chocolate dessert">
-                    <h3>Sweet Dessert</h3>
-                    <p>A delicious dessert to finish your meal.</p>
-                    <strong>$7.00</strong>
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700" alt="Sweet Dessert">
+                    <div>
+                        <h3>Sweet Dessert</h3>
+                        <p>A delicious sweet treat to finish your meal.</p>
+                        <span>$7</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=700" alt="Chicken Alfredo">
+                    <div>
+                        <h3>Chicken Alfredo</h3>
+                        <p>Creamy pasta with grilled chicken and parmesan.</p>
+                        <span>$14</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Grilled Steak">
+                    <div>
+                        <h3>Grilled Steak</h3>
+                        <p>Tender grilled steak served with fresh vegetables.</p>
+                        <span>$22</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700" alt="Noodles">
+                    <div>
+                        <h3>Asian Noodles</h3>
+                        <p>Delicious noodles with vegetables and special sauce.</p>
+                        <span>$11</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Vegetable Soup">
+                    <div>
+                        <h3>Vegetable Soup</h3>
+                        <p>Warm homemade soup with fresh seasonal vegetables.</p>
+                        <span>$8</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700" alt="Grilled Chicken">
+                    <div>
+                        <h3>Grilled Chicken</h3>
+                        <p>Grilled chicken served with delicious side dishes.</p>
+                        <span>$16</span>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700" alt="Strawberry Cake">
+                    <div>
+                        <h3>Strawberry Cake</h3>
+                        <p>Soft cake with fresh strawberries and cream.</p>
+                        <span>$8</span>
+                    </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- About Us -->
         <section id="about">
+
             <div id="about-image">
-                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900" alt="Restaurant interior">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900" alt="Restaurant Interior">
             </div>
 
             <div id="about-content">
-                <p class="section-subtitle">OUR STORY</p>
+                <p class="small-title">OUR STORY</p>
                 <h2>About Bella Tavola</h2>
 
                 <p>
-                    Bella Tavola is a welcoming restaurant where great food
-                    meets a comfortable atmosphere.
+                    Welcome to Bella Tavola, a restaurant where delicious
+                    food meets a warm and comfortable atmosphere.
+                    We prepare our meals with fresh ingredients and passion
+                    to offer our customers a wonderful dining experience.
                 </p>
 
                 <p>
-                    We believe in using fresh ingredients, preparing
-                    delicious meals and offering excellent service.
-                    Our goal is to make every visit a special moment.
+                    Our goal is to make every visit special with tasty food
+                    and friendly service.
                 </p>
             </div>
+
         </section>
 
-        <!-- Reservation Section -->
+        <!-- Reservation -->
         <section id="reservation">
-            <p class="section-subtitle">BOOK YOUR TABLE</p>
+
             <h2>Make a Reservation</h2>
+            <p class="section-subtitle">Book your table and enjoy your meal.</p>
 
             <form id="reservation-form">
 
@@ -138,15 +207,14 @@
                 <input type="number" id="people" min="1" max="20" placeholder="Number of people" required>
 
                 <label for="message">Additional Message</label>
-                <textarea id="message" placeholder="Any special requests?"></textarea>
+                <textarea id="message" placeholder="Write your message (optional)"></textarea>
 
-                <button type="submit" id="reserve-button">
-                    Book a Table
-                </button>
+                <button type="submit">Book Now</button>
 
-                <p id="form-message" role="status" aria-live="polite"></p>
+                <p id="form-message"></p>
 
             </form>
+
         </section>
 
     </main>
@@ -154,22 +222,18 @@
     <!-- Footer -->
     <footer id="footer">
 
-        <h2>Bella Tavola.</h2>
+        <h2>Bella Tavola</h2>
 
-        <p>Good food, great moments.</p>
+        <p>Opening Hours: Every Day - 11:00 AM to 11:00 PM</p>
+        <p>Address: Tunis, Tunisia</p>
+        <p>Phone: +216 XX XXX XXX</p>
+        <p>Email: bellatavola@email.com</p>
 
-        <div id="footer-info">
-            <p>Opening Hours: Every day, 11:00 AM - 11:00 PM</p>
-            <p>Address: Tunis, Tunisia</p>
-            <p>Phone: +216  20 000 000</p>
-            <p>Email: contact@BellaTavola.com</p>
-        </div>
-
-        <p id="copyright">
-            © 2026 Bella Tavola Restaurant. All Rights Reserved.
-        </p>
+        <p id="copyright">© 2026 Bella Tavola. All Rights Reserved.</p>
 
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
