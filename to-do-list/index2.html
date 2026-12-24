@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <section class="appli" aria-labelledby="titre">
+
+      <!-- Date et heure en direct -->
+      <div class="haut">
+        <p id="date-jour"></p>
+        <p id="heure-actuelle"></p>
+      </div>
+
+      <h1 id="titre">To-do List</h1>
+
+      <!-- Semaine : le JavaScript crée un bouton par jour -->
+      <div class="semaine" id="semaine"></div>
+
+      <!-- Ajout d'une tâche -->
+      <form id="formulaire" class="ajout">
+        <label class="cache" for="champ-tache">Nouvelle tâche</label>
+        <input type="text" id="champ-tache" placeholder="Nouvelle tâche...">
+
+        <label class="cache" for="champ-heure">Heure (facultative)</label>
+        <input type="time" id="champ-heure">
+
+        <button type="submit" class="btn-ajouter">Ajouter</button>
+      </form>
+      <p id="erreur" class="erreur"></p>
+
+      <!-- Filtres -->
+      <div class="filtres">
+        <button type="button" class="filtre actif" data-filtre="toutes">Toutes</button>
+        <button type="button" class="filtre" data-filtre="actives">Actives</button>
+        <button type="button" class="filtre" data-filtre="terminees">Terminées</button>
+      </div>
+
+      <!-- Liste des tâches du jour choisi -->
+      <ul id="liste-taches"></ul>
+
+      <p id="compteur"></p>
+    </section>
+  </main>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
 
